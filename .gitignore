@@ -1,0 +1,35 @@
+# Environment
+.env
+venv/
+env/
+*.pyc
+__pycache__/
+
+# Data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models
+data/models/*.pt
+!data/models/.gitkeep
+
+# Outputs
+outputs/reports/*
+outputs/visualizations/*
+!outputs/reports/.gitkeep
+!outputs/visualizations/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# System
+.DS_Store
+Thumbs.db

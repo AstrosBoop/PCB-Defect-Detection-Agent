@@ -1,0 +1,21 @@
+# YOLO训练配置文件
+
+# 模型配置
+model:
+  pretrained: yolo11n.pt  # 预训练模型 (yolo11n/s/m/l/x)
+
+# 数据配置
+data:
+  yaml_path: D:/AI Coding/PCB-Defect-Detection-Agent/data/raw/data.yaml
+
+# 训练参数
+training:
+  epochs: 50
+  batch_size: 16  # 8GB显存稳定值
+  img_size: 640
+  patience: 10  # Early stopping patience
+
+# 输出配置
+output:
+  project: D:/AI Coding/PCB-Defect-Detection-Agent/runs/train
+  name: pcb_defect_detection
