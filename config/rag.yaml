@@ -1,0 +1,27 @@
+# RAG 系统配置文件
+# 修改此文件后重启应用即可生效
+
+chunking:
+  chapter_split: true
+  chapter_pattern: "^(第[\\d一二三四五六七八九十]+章|\\d+\\.\\d+\\.\\d+|\\d+\\.\\d+)"
+  chunk_size: 500
+  chunk_overlap: 50
+
+embedding:
+  model: all-MiniLM-L6-v2
+  batch_size: 32
+
+retrieval:
+  collection_name: ipc_standards
+  top_k: 3
+  confidence_hard_split: 0.7
+
+ingestion:
+  hash_algorithm: sha256
+
+vision:
+  enabled: false
+  providers:
+    primary: gemini
+    fallback: ollama
+  ollama_model: llava
