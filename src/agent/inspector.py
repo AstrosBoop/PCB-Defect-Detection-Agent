@@ -28,31 +28,37 @@ class QualityInspectionAgent:
         self.llm = llm_client
 
     def inspect(self, image_path: str) -> Dict:
-        """
-        执行完整的质检流程
+        import yaml
 
-        Args:
-            image_path: 图像路径
+        with open("config/rag.yaml", "r", encoding="utf-8") as f:
+            rag_cfg = yaml.safe_load(f)
 
-        Returns:
-            质检结果字典
-        """
+        split_threshold = rag_cfg["retrieval"]["confidence_hard_split"]
+
         # Step 1: 视觉检测
         print("Step 1: 执行缺陷检测...")
         detections, yolo_results = self.detector.detect(image_path)
         print(f"检测到 {len(detections)} 个缺陷")
 
-        # Step 2: 知识检索
+        # Step 2: 知识检索（置信度分界）
         print("\nStep 2: 检索相关知识...")
         enriched_detections = []
         for det in detections:
-            # 检索该缺陷类型的知识
-            query = f"{det['class_name']} 缺陷特征"
-            knowledge = self.kb.retrieve(query, top_k=1)
+            cls = det['class_name']
+            conf = det['confidence']
+
+            if conf >= split_threshold:
+                query = f"{cls} 缺陷的工艺处理方案与验收标准"
+            else:
+                query = f"{cls} 缺陷的识别特征与常见误判"
+
+            results = self.kb.retrieve(query, top_k=3)
+            knowledge = results[0] if results else None
 
             enriched_det = {
                 **det,
-                'knowledge': knowledge[0]['document']['info'] if knowledge else None
+                'knowledge': knowledge,
+                'all_results': results
             }
             enriched_detections.append(enriched_det)
 
@@ -92,8 +98,7 @@ class QualityInspectionAgent:
         return report
 
     def _build_prompt(self, detections: List[Dict]) -> str:
-        """构建LLM prompt"""
-        prompt = """你是一个专业的PCB质检工程师。根据以下检测结果生成质检报告。
+        prompt = """你是一个专业的PCB质检工程师。根据以下检测结果和参考标准生成质检报告。
 
 检测结果：
 """
@@ -104,9 +109,14 @@ class QualityInspectionAgent:
 
             if det.get('knowledge'):
                 k = det['knowledge']
-                prompt += f"\n   描述: {k['description']}"
-                prompt += f"\n   可能原因: {', '.join(k['causes'])}"
-                prompt += f"\n   严重程度: {k['severity']}"
+                prompt += f"\n   参考标准内容: {k.get('document', '')}"
+                if k.get('metadata', {}).get('source'):
+                    prompt += f"\n   参考来源: {k['metadata']['source']}"
+                if k.get('metadata', {}).get('section'):
+                    prompt += f" §{k['metadata']['section']}"
+
+            if det.get('vision_description'):
+                prompt += f"\n   缺陷视觉描述: {det['vision_description']}"
 
         prompt += """
 
@@ -119,6 +129,7 @@ class QualityInspectionAgent:
 报告要求：
 - 语言专业、简洁
 - 重点突出高严重度缺陷
+- 引用参考标准的具体条款（如有）
 - 给出可操作的建议
 """
         return prompt
