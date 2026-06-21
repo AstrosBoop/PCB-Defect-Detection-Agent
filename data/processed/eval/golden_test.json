@@ -1,0 +1,22 @@
+[
+  {"id": 1,  "query": "PCB开路缺陷怎么处理",              "expected_type": "open",            "expected_keywords": ["蚀刻", "返工", "验收", "线路宽度"],        "expected_severity": "high"},
+  {"id": 2,  "query": "电路断开不导通怎么办",              "expected_type": "open",            "expected_keywords": ["蚀刻", "断路", "修复"],                    "expected_severity": "high"},
+  {"id": 3,  "query": "电路板短路问题",                    "expected_type": "short",           "expected_keywords": ["导通", "焊接", "蚀刻不足"],               "expected_severity": "high"},
+  {"id": 4,  "query": "PCB线路之间意外导通了",             "expected_type": "short",           "expected_keywords": ["短路", "导通", "桥接"],                    "expected_severity": "high"},
+  {"id": 5,  "query": "PCB边缘有缺口怎么回事",             "expected_type": "mousebite",       "expected_keywords": ["边缘", "缺口", "钻孔"],                    "expected_severity": "medium"},
+  {"id": 6,  "query": "鼠咬缺陷怎么修复",                  "expected_type": "mousebite",       "expected_keywords": ["鼠咬", "缺口", "分板"],                    "expected_severity": "medium"},
+  {"id": 7,  "query": "铜箔边缘有尖刺",                    "expected_type": "spur",            "expected_keywords": ["毛刺", "尖刺", "蚀刻"],                    "expected_severity": "medium"},
+  {"id": 8,  "query": "毛刺缺陷产生原因",                  "expected_type": "spur",            "expected_keywords": ["蚀刻", "毛刺", "铜箔"],                    "expected_severity": "medium"},
+  {"id": 9,  "query": "PCB上有多余的铜箔残留",             "expected_type": "spurious_copper", "expected_keywords": ["杂散铜", "残留", "蚀刻"],                 "expected_severity": "medium"},
+  {"id": 10, "query": "杂散铜如何处理",                    "expected_type": "spurious_copper", "expected_keywords": ["蚀刻", "掩膜", "残留"],                    "expected_severity": "medium"},
+  {"id": 11, "query": "PCB上有微小孔洞",                    "expected_type": "pinhole",         "expected_keywords": ["针孔", "孔洞", "电镀"],                    "expected_severity": "low"},
+  {"id": 12, "query": "针孔缺陷什么原因",                  "expected_type": "pinhole",         "expected_keywords": ["针孔", "电镀", "基材"],                    "expected_severity": "low"},
+  {"id": 13, "query": "电路板检测到缺陷怎么修复",          "expected_type": "open",            "expected_keywords": ["修复", "检查", "工艺"],                    "expected_severity": "high"},
+  {"id": 14, "query": "PCB焊接后短路",                     "expected_type": "short",           "expected_keywords": ["短路", "焊接", "导通"],                    "expected_severity": "high"},
+  {"id": 15, "query": "铜箔质量有问题",                    "expected_type": "spur",            "expected_keywords": ["铜箔", "毛刺", "蚀刻"],                    "expected_severity": "medium"},
+  {"id": 16, "query": "板边破损",                          "expected_type": "mousebite",       "expected_keywords": ["边缘", "缺口", "鼠咬"],                    "expected_severity": "medium"},
+  {"id": 17, "query": "蚀刻不彻底怎么办",                  "expected_type": "spurious_copper", "expected_keywords": ["蚀刻", "残留", "掩膜"],                    "expected_severity": "medium"},
+  {"id": 18, "query": "电镀后表面有小洞",                  "expected_type": "pinhole",         "expected_keywords": ["针孔", "电镀", "孔洞"],                    "expected_severity": "low"},
+  {"id": 19, "query": "线路断了不通电",                    "expected_type": "open",            "expected_keywords": ["开路", "断路", "导通"],                    "expected_severity": "high"},
+  {"id": 20, "query": "PCB缺陷验收标准",                   "expected_type": "open",            "expected_keywords": ["验收", "标准", "规范"],                    "expected_severity": "high"}
+]
